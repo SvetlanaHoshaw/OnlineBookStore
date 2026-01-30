@@ -1,0 +1,72 @@
+<template>
+    <template lwc:if={book}>
+        <div class="background">
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item padding="around-small" size="3">
+                    <lightning-formatted-rich-text value={picture} ></lightning-formatted-rich-text>
+                </lightning-layout-item>
+                
+                <lightning-layout-item padding="around-small" size="9">
+                    <h1 class="title">{title}</h1>
+                    
+                    <div class="upvote-section">
+                        <lightning-icon icon-name={upvoteIcon} class="upvote-icon" onclick={handleclickUpvote} title="Upvote"></lightning-icon>
+                        <span class="upvote-count">Upvotes: {upvote}</span>
+                    </div>
+                    
+                    <p class="fieldName">Genre</p>
+                    <p class="fieldValue">{genre}</p>
+                    
+                    <p class="fieldName">Author(s)</p>
+                    <div class="author-list">
+                        <template for:each={authors} for:item="author">
+                            <span class="fieldValue" key={author.Name}>{author.Name}</span>
+                        </template>
+                    </div>
+                    
+                    <p class="fieldName">Length</p>
+                    <p class="fieldValue">{length}</p>
+                    
+                    <p class="fieldName">Language</p>
+                    <p class="fieldValue">{language}</p>
+                    
+                    <p class="fieldName">Publish Date</p>
+                    <p class="fieldValue">{publishdate}</p>
+                    
+                    <p class="fieldName">Age Rating</p>
+                    <p class="fieldValue">{agerating}</p>
+                    
+                    <p class="fieldName">Rating</p>
+                    <p class="rating">{rating} / 5</p>
+                    
+                    <p class="fieldName">Summary</p>
+                    <p class="summary">{summary}</p>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </template>
+</template>
+<!-- HW Oct4: Create upvotes funcitonality. User can click 'like' icon under review of someone and after clicking, Upvotes__c field wil icnrease +1.
+Think about how to make unique for user, so user can't click it twice -->
+<!-- 1.Add icon upvote  to bookDetail.js code https://www.lightningdesignsystem.com/icons/-->
+<!-- 2.Add icon upvote  to bookDetail.html code-->
+<!-- 3.Add method 'handleClickUpvote' similar to handleClickStar to addReview.js  -->
+<!-- 4.Add method updateUpvote to BookDetailController.cls to update Upvote field on the Book object-->
+
+
+       <!-- <lightning-layout-item padding="around-small" size="12">
+                <p >
+                    <lightning-formatted-rich-text value={Description: ' + book.Description__c}></lightning-formatted-rich-text>
+                </p>
+            </lightning-layout-item> -->
+
+
+<!-- To ensure the upvote count is unique for each user, you'll need to implement a system that tracks individual user votes and prevents duplicate votes. Here are the key steps to achieve this:
+Create a junction object or table:
+Set up a new object/table (e.g., "UserVote") that links users to the items they're voting on. This table should have fields for:
+User ID
+Item ID (e.g., Book ID in your case)
+Vote Type (Upvote/Downvote)
+Update your data model:
+Modify your Book__c object to include a roll-up summary field that counts the number of associated UserVote records where Vote Type is "Upvote".
+Modify your Apex controller: -->

@@ -1,0 +1,68 @@
+.background {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.book-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    color: #2c3e50;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.upvote-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.upvote-icon {
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.upvote-count {
+    font-size: 16px;
+    color: #34495e;
+}
+
+.fieldName {
+    color:  #34495e;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.fieldValue {
+    color: #7f8c8d;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.author-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.summary {
+    font-style: italic;
+    color: #2c3e50;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.rating {
+    font-size: 18px;
+    color: #f39c12;
+    margin-bottom: 15px;
+}

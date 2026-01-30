@@ -1,0 +1,44 @@
+<template>
+    <!-- if it is true show my review, if it   -->
+
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+    
+    <template if:false={isLoading}>
+          <template lwc:if={hasReviews}>
+        <!-- for each loop {reviews} is list in js  bookReviews.js-->
+        <!-- for:item="review" assigns each item in the reviews array to the variable review during each iteration. -->
+        <template for:each={reviews} for:item="review">
+        <!-- we take all that is written in reviewDetails.html and displaying number of times that book has reviews displaying each review item over over -->
+        <!-- c - for custom -  it shows system that it needs to look for Custom component-->
+        <!-- review-details - exact name of the component, but lowcase and  with dash - --> 
+        <!-- record-id={review.Id} - if the review -->
+        <!-- we are connecting review.Id to record.Id in review dteails-->
+        <c-review-details key={review.Id} record-id={review.Id}></c-review-details>
+        </template> 
+        <lightning-layout>
+            <lightning-layout-item>
+                <lightning-button variant="brand" label="Previous" name="Previous" disabled={previousButtonDisabled} onclick={handlePreviousPage}>
+    
+                </lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item>
+                <lightning-button variant="brand" label="Next" name="Next" disabled={nextButtonDisabled} onclick={handleNextPage}>
+    
+                </lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        
+    </template>
+    <template lwc:else> There are no reviews currently </template>
+        <div>{data}</div>
+    </template>
+
+
+
+
+
+
+
+</template>

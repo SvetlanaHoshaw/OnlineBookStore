@@ -1,0 +1,26 @@
+.background {
+    background-color: #85afeb; 
+    padding: 50px; 
+    
+}
+.center {
+    color: #f7279d; 
+    font-size: 40px; 
+    text-align: center;
+}
+.fieldName {
+    color: #F77F27; 
+    font-size: 20px; 
+}
+
+.fieldValue {
+    color: #FEFEFD; 
+    font-size: 20px; 
+    font-weight: bolder;
+}
+
+.font {
+    color: #FEFEFD; 
+    font-size: 20px; 
+    font-weight: bolder;
+}

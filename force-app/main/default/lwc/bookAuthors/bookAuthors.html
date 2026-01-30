@@ -1,0 +1,29 @@
+<template>
+    <!-- if it is true show my authors, if it   -->
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+        <template lwc:if={hasAuthors}>
+            <template for:each={authors} for:item="author">
+                <c-author-details key={author.Id} record-id={author.Id}></c-author-details>
+            </template> 
+            <lightning-layout>
+                <lightning-layout-item>
+                    <lightning-button variant="brand" label="Previous" name="Previous" disabled={previousButtonDisabled} onclick={handlePreviousPage}>
+                    </lightning-button>
+                </lightning-layout-item>
+                <lightning-layout-item>
+                    <lightning-button variant="brand" label="Next" name="Next" disabled={nextButtonDisabled} onclick={handleNextPage}>
+        
+                    </lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+     
+        </template>    
+        <template lwc:else> There are no authors currently </template>
+        <div>{data}</div>
+</template>
+
+</template>

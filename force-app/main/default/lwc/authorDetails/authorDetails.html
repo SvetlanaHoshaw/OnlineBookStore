@@ -1,0 +1,32 @@
+<template>
+    <lightning-layout class="background" multiple-rows="true">
+        
+        <!-- Left Column -->
+        <lightning-layout-item padding="around-small" size="8">
+            <lightning-layout multiple-rows="true">
+                
+                <lightning-layout-item padding="around-small" size="12">
+                    <p class="fieldName">Author Name:</p>
+                    <p class="fieldValue">{authorName}</p>
+                </lightning-layout-item>
+                
+                <lightning-layout-item padding="around-small" size="12">
+                    <lightning-formatted-rich-text value={aboutAuthor}></lightning-formatted-rich-text>
+                </lightning-layout-item>
+                
+            </lightning-layout>
+        </lightning-layout-item>
+        
+        <!-- Right Column -->
+        <lightning-layout-item padding="around-small" size="4">
+            <lightning-formatted-rich-text value={photo}></lightning-formatted-rich-text>
+        </lightning-layout-item>
+        
+    </lightning-layout>
+</template>
+
+
+<!-- 
+1.Create component authorDetails the same as reviewDetails.This is a template of just one record of authorDetails - DONE
+2.Create component bookAuthors the same as bookReviews where all authors' details will be displayed relate to one book. Here, will be displayed info about all authors related to one book + next and previous button
+3.AuthorController class add method the same as for BookRevuew: here, we will add Apex methods in order to retrieve data form the backend to display it in our loc DONE-->
